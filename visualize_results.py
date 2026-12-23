@@ -2,7 +2,7 @@
 Vẽ biểu đồ so sánh Test Accuracy của các thí nghiệm FashionMNIST.
 
 Các giá trị bên dưới được chép từ nhật ký thực nghiệm
-Hyperparameter_Tunning_Log.md. Biểu đồ gồm kết quả thử kiến trúc và tuning
+Hyperparameter_Tuning_Log.md. Biểu đồ gồm kết quả thử kiến trúc và tuning
 Learning Rate, Batch Size, Epoch.
 """
 

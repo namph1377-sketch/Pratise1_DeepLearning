@@ -59,7 +59,7 @@ Cố định `784 → 512 → 256 → 10` và dùng lại lượt thử kiến t
 - **Batch `64`:** Ở cùng `lr=0.001` và 10 epoch, batch `64` đạt Validation Accuracy cao nhất (**89.23%**) và Validation Loss thấp nhất (`0.3190`). Batch `128` train nhanh hơn (**28.18** so với **34.28 giây**) và đạt Validation Accuracy **88.57%**.
 - **Số epoch:** Validation Accuracy lần lượt là **87.87%**, **89.23%** và **89.45%** ở các mốc 5, 10 và 15 epoch. Khi tăng từ 10 lên 15 epoch, accuracy tăng **0.22 điểm phần trăm**, còn Validation Loss tăng từ `0.3190` lên `0.3725`.
 
-Trên kiến trúc `784 → 512 → 256 → 10`, bộ **Adam, `lr=0.001`, batch `64`, 15 epoch** đạt Validation Accuracy cao nhất (**89.45%**) trong các lượt đã thử (lượt 12). [Output từng lượt chạy](Hyperparameter_Tunning_Log.md)
+Trên kiến trúc `784 → 512 → 256 → 10`, bộ **Adam, `lr=0.001`, batch `64`, 15 epoch** đạt Validation Accuracy cao nhất (**89.45%**) trong các lượt đã thử (lượt 12). [Output từng lượt chạy](Hyperparameter_Tuning_Log.md)
 
 ## 5. Cấu hình đề xuất
 

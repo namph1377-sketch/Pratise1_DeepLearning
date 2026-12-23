@@ -29,7 +29,7 @@ Script: [`visualize_results.py`](visualize_results.py)
 Biểu đồ cột so sánh độ chính xác trên tập kiểm tra (Test Accuracy) của
 12 lượt thử nghiệm, bao gồm các cấu hình kiến trúc mạng (Architecture),
 Learning Rate, Batch Size và Epoch. Các giá trị được lấy từ nhật ký thực
-nghiệm `Hyperparameter_Tunning_Log.md`, không phải số liệu tự đặt.
+nghiệm `Hyperparameter_Tuning_Log.md`, không phải số liệu tự đặt.
 
 **Kết quả thể hiện**
 ### Nhóm kiến trúc mạng (Architecture)
