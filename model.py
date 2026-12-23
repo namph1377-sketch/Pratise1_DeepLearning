@@ -7,13 +7,13 @@ class FashionMNISTModel(nn.Module):
 
         self.flatten = nn.Flatten()
 
-        self.fc1 = nn.Linear(784, 256)
+        self.fc1 = nn.Linear(784, 512)
         self.relu1 = nn.ReLU()
 
-        self.fc2 = nn.Linear(256, 128)
+        self.fc2 = nn.Linear(512, 256)
         self.relu2 = nn.ReLU()
 
-        self.fc3 = nn.Linear(128, 10)
+        self.fc3 = nn.Linear(256, 10)
 
 
     # Xây dựng Forward

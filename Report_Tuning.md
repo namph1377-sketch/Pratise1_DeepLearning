@@ -1,0 +1,75 @@
+# Báo cáo tuning FashionMNIST
+
+## 1. Thay đổi của `train.py` so với `main`
+
+| Hạng mục | Nhánh `main` | Nhánh `feat/hyperparam-tuning` |
+|---|---|---|
+| Dữ liệu | Dùng 60.000 ảnh để train. | Chia 54.000 ảnh train và 6.000 ảnh validation bằng `random_split`. Tập test vẫn có 10.000 ảnh. |
+| Seed | Script chưa đặt seed. | Cố định seed chia dữ liệu và seed huấn luyện ở `42` để kiểm soát tập validation, khởi tạo trọng số và thứ tự ảnh train. |
+| Thời gian | Script chưa đo thời gian train. | Dùng `time.perf_counter()` để đo vòng lặp train. |
+| Chỉ số | In Train Loss sau mỗi epoch. | In Train Loss sau mỗi epoch. Cuối lượt, chạy validation một lần, in Validation Accuracy, Validation Loss và thời gian train. |
+
+[train.py](train.py) · [evaluate.py](evaluate.py)
+
+## 2. Quy ước so sánh
+
+1. Ưu tiên **Validation Accuracy ở epoch cuối** cao hơn.
+2. Nếu accuracy bằng nhau, xét **Validation Loss ở epoch cuối** thấp hơn.
+3. Nếu cả hai chỉ số bằng nhau, xét **tổng thời gian train** ngắn hơn.
+
+Train Loss dùng để theo dõi quá trình học. Test Accuracy được đo trên checkpoint cuối để báo cáo. Thời gian train chỉ tính vòng lặp huấn luyện.
+
+## 3. Chọn kiến trúc trước
+
+Sáu kiến trúc dùng cùng Adam, `lr=0.001`, batch `64`, 10 epoch và ReLU sau mỗi lớp ẩn. Mỗi lượt chỉ đổi kiến trúc.
+
+| Lượt | Kiến trúc | Số tham số | Train Loss đầu → cuối | Val Acc cuối | Val Loss cuối | Test Acc | Train (giây) |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | `784 → 256 → 128 → 10` | 235,146 | 0.5023 → 0.2208 | 88.47% | 0.3282 | 87.92% | 28.63 |
+| 2 | `784 → 256 → 128 → 64 → 10` | 242,762 | 0.5316 → 0.2302 | 88.47% | 0.3231 | 88.14% | 29.02 |
+| 3 | `784 → 128 → 64 → 10` | 109,386 | 0.5169 → 0.2356 | 88.83% | 0.3203 | 88.02% | 26.62 |
+| 4 | `784 → 128 → 64 → 32 → 10` | 111,146 | 0.5567 → 0.2477 | 88.10% | 0.3348 | 87.35% | 26.94 |
+| 5 | `784 → 512 → 256 → 10` | 535,818 | 0.4896 → 0.2118 | 89.23% | 0.3190 | 88.45% | 34.28 |
+| 6 | `784 → 512 → 256 → 128 → 10` | 567,434 | 0.5101 → 0.2213 | 88.45% | 0.3418 | 88.33% | 34.91 |
+
+**Chọn `784 → 512 → 256 → 10` để tuning.** vì kiến trúc này đạt:
+- Validation Accuracy cao nhất `89.23%`.
+- Validation Loss tại epoch 10 thấp nhất `0.3190`
+- 88.45% Test Accuracy và 34.28 giây train.
+
+Nhận xét: So với mạng gốc, Validation Accuracy chênh **+0.76 điểm phần trăm** và thời gian train chênh **+5.65 giây**.
+
+## 4. Tinh chỉnh siêu tham số trên kiến trúc đã chọn
+
+Cố định `784 → 512 → 256 → 10` và dùng lại lượt thử kiến trúc lần 5 làm baseline. Mỗi lượt thử riêng learning rate, batch size hoặc số epoch. Sau đó kiểm tra bộ giá trị cho kết quả tốt.
+
+| Lượt | Thử nghiệm | LR | Batch | Epoch | Train Loss đầu → cuối | Validation Accuracy cuối | Validation Loss cuối | Test Acc | Train (giây) |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | Baseline của kiến trúc đã chọn | `0.001` | 64 | 10 | 0.4896 → 0.2118 | 89.23% | 0.3190 | 88.45% | 34.28 |
+| 7 | LR 0.01 | `0.01` | 64 | 10 | 0.5871 → 0.3829 | 85.85% | 0.4190 | 84.70% | 34.36 |
+| 8 | LR 0.0001 | `0.0001` | 64 | 10 | 0.6312 → 0.2657 | 88.65% | 0.3167 | 87.93% | 33.41 |
+| 9 | Batch 32 | `0.001` | 32 | 10 | 0.4910 → 0.2172 | 88.25% | 0.3598 | 87.98% | 46.36 |
+| 10 | Batch 128 | `0.001` | 128 | 10 | 0.5082 → 0.2102 | 88.57% | 0.3306 | 88.02% | 28.18 |
+| 11 | Epoch 5 | `0.001` | 64 | 5 | 0.4896 → 0.2819 | 87.87% | 0.3452 | 87.23% | 16.76 |
+| 12 | Epoch 15 | `0.001` | 64 | 15 | 0.4896 → 0.1597 | 89.45% | 0.3725 | 88.20% | 50.99 |
+
+### Nhận xét từng siêu tham số
+
+- **Learning rate `0.001`:** Đạt Validation Accuracy cao nhất (**89.23%**) trong ba mức đã thử. `0.0001` có Validation Loss thấp hơn một chút (`0.3167` so với `0.3190`) và accuracy thấp hơn (**88.65%**). Với `0.01`, accuracy chỉ đạt **85.85%** và Train Loss tăng nhẹ hai lần, rõ nhất từ `0.3934` ở epoch 6 lên `0.4034` ở epoch 7.
+- **Batch `64`:** Ở cùng `lr=0.001` và 10 epoch, batch `64` đạt Validation Accuracy cao nhất (**89.23%**) và Validation Loss thấp nhất (`0.3190`). Batch `128` train nhanh hơn (**28.18** so với **34.28 giây**) và đạt Validation Accuracy **88.57%**.
+- **Số epoch:** Validation Accuracy lần lượt là **87.87%**, **89.23%** và **89.45%** ở các mốc 5, 10 và 15 epoch. Khi tăng từ 10 lên 15 epoch, accuracy tăng **0.22 điểm phần trăm**, còn Validation Loss tăng từ `0.3190` lên `0.3725`.
+
+Trên kiến trúc `784 → 512 → 256 → 10`, bộ **Adam, `lr=0.001`, batch `64`, 15 epoch** đạt Validation Accuracy cao nhất (**89.45%**) trong các lượt đã thử (lượt 12). [Output từng lượt chạy](Hyperparameter_Tunning_Log.md)
+
+## 5. Cấu hình đề xuất
+
+So sánh 10 và 15 epoch trên cùng kiến trúc `784 → 512 → 256 → 10`, Adam, `lr=0.001`, batch `64` và seed `42`.
+
+| Số epoch | Validation Accuracy | Validation Loss | Test Accuracy | Thời gian train |
+|---:|---:|---:|---:|---:|
+| 10 (lượt 5) | 89.23% | 0.3190 | 88.45% | 34.28 giây |
+| 15 (lượt 12) | 89.45% | 0.3725 | 88.20% | 50.99 giây |
+
+**Cấu hình đề xuất:** `784 → 512 → 256 → 10`, Adam, `lr=0.001`, batch `64`, 10 epoch
+
+Nhóm quyết định **chọn epoch=10** để tiết kiệm tài nguyên huấn luyện. Vì chạy thêm 5 epoch mất thêm hơn **15 giây** trong khi Validation Accuracy chỉ tăng **0.2%**.
