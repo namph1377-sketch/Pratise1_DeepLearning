@@ -72,9 +72,9 @@ python confusion_matrix.py
 
 | Thành viên | Vai trò | Phạm vi phụ trách |
 | :--- | :--- | :--- |
-| **Thành viên 1** | Khung sườn & Repo | Quản lý repo GitHub, `.gitignore`, `requirements.txt`, `README.md`, khung `model.py`, `train.py`, `evaluate.py` |
-| **Thành viên 2** | Điều chỉnh tham số & Báo cáo | Thực nghiệm 12 lượt kiến trúc/siêu tham số, cập nhật `model.py` & `train.py`, lưu `checkpoints/fashion_mnist.pth` & `checkpoints/training_loss.png`, viết `Report_Tuning.md` & `Hyperparameter_Tuning_Log.md` |
-| **Thành viên 3** | Trực quan hóa & Đánh giá | Xây dựng `visualize_results.py`, `visualize_predictions.py`, `confusion_matrix.py`, xuất 3 ảnh phân tích trong `checkpoints/`, viết `Report_Visualization.md` |
+| **Hải Nam** | Khung sườn & Repo | Quản lý repo GitHub, `.gitignore`, `requirements.txt`, `README.md`, khung `model.py`, `train.py`, `evaluate.py` |
+| **Minh Thư** | Điều chỉnh tham số & Báo cáo | Thực nghiệm 12 lượt kiến trúc/siêu tham số, cập nhật `model.py` & `train.py`, lưu `checkpoints/fashion_mnist.pth` & `checkpoints/training_loss.png`, viết `Report_Tuning.md` & `Hyperparameter_Tuning_Log.md` |
+| **Quỳnh Như** | Trực quan hóa & Đánh giá | Xây dựng `visualize_results.py`, `visualize_predictions.py`, `confusion_matrix.py`, xuất 3 ảnh phân tích trong `checkpoints/`, viết `Report_Visualization.md` |
 
 ## 6. Quy trình làm việc với GitHub
 
