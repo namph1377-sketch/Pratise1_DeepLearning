@@ -75,7 +75,7 @@ Nhóm chọn **10 epoch** vì tăng lên 15 epoch tốn thêm **16.71 giây** v�
 
 ## 6. Đánh giá cấu hình đề xuất trên tập test
 
-Sau khi chốt cấu hình đề xuất, nhóm đánh giá mô hình được huấn luyện với cấu hình này trên tập test gồm 10.000 ảnh FashionMNIST. Mô hình dự đoán đúng **8.845 ảnh** và sai **1.155 ảnh**, tương ứng với độ chính xác **88.45%** và tỷ lệ lỗi **11.55%**.
+Sau khi chốt cấu hình đề xuất, nhóm đánh giá mô hình được huấn luyện với cấu hình này trên tập test gồm 10.000 ảnh FashionMNIST. Mô hình dự đoán đúng **8.845 ảnh** và sai **1.155 ảnh**, tương ứng với độ chính xác **88.45%**.
 
 Độ chính xác trên tập test thấp hơn **0.78 điểm phần trăm** so với mức **89.23%** trên tập validation của cùng cấu hình.
 
