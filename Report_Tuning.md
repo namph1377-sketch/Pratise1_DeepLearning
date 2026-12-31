@@ -1,8 +1,6 @@
 # Báo cáo tuning FashionMNIST
 
-## Mục đích
-
-Báo cáo trình bày quá trình thử nghiệm các kiến trúc và siêu tham số của mô hình phân loại ảnh FashionMNIST. Các cấu hình được huấn luyện trên tập train và so sánh dựa trên Validation Accuracy, Validation Loss và thời gian huấn luyện để chọn cấu hình phù hợp. Phần cuối trình bày độ chính xác của cấu hình đã chọn trên tập test.
+** Mục đích báo cáo:** Trình bày quá trình thử nghiệm các kiến trúc và siêu tham số của mô hình phân loại ảnh FashionMNIST. Các cấu hình được huấn luyện trên tập train và so sánh dựa trên Validation Accuracy, Validation Loss và thời gian huấn luyện để chọn cấu hình phù hợp. Sau đó dùng cấu hình đè xuất để đánh giá trên tập test.
 
 ## 1. Thay đổi của `train.py` so với `main`
 
